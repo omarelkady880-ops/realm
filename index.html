@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellness Hub | مركز الصحة النفسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Color Palette - Soothing and Comfortable */
+        :root {
+            --primary-light: #E8F4F8;
+            --primary-medium: #B8DFE6;
+            --primary-dark: #7FB5C2;
+            --secondary-light: #F5F0E6;
+            --secondary-medium: #E3D9C6;
+            --accent-warm: #F4A261;
+            --accent-cool: #5D8AA8;
+            --text-dark: #2C3E50;
+            --text-medium: #546E7A;
+            --text-light: #FFFFFF;
+            --shadow: rgba(44, 62, 80, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: var(--transition);
+        }
+        
+        body.arabic {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-warm);
+        }
+        
+        .arabic .logo i {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .arabic .nav-links {
+            flex-direction: row-reverse;
+        }
+        
+        .nav-links li {
+            margin: 0 1rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .language-switcher {
+            margin-left: 2rem;
+        }
+        
+        .arabic .language-switcher {
+            margin-left: 0;
+            margin-right: 2rem;
+        }
+        
+        .lang-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .lang-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-btn i {
+            margin-right: 5px;
+        }
+        
+        .arabic .lang-btn i {
+            margin-right: 0;
+            margin-left: 5px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .arabic .menu-toggle {
+            margin-left: 0;
+            margin-right: 1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-medium) 0%, var(--primary-dark) 100%);
+            color: var(--text-light);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-warm);
+            color: var(--text-light);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #e6892c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Main Content Sections */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-cool);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .arabic .section-title h2:after {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        /* Psychology Models Sections */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .model-card {
+            background-color: var(--text-light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 6px 16px var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px var(--shadow);
+        }
+        
+        .model-header {
+            background-color: var(--accent-cool);
+            color: var(--text-light);
+            padding: 1.5rem;
+        }
+        
+        .model-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .model-header i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+        
+        .model-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .model-description {
+            margin-bottom: 1.5rem;
+            color: var(--text-medium);
+            flex-grow: 1;
+        }
+        
+        .model-techniques {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .model-techniques li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--secondary-medium);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .model-techniques li:last-child {
+            border-bottom: none;
+        }
+        
+        .model-techniques i {
+            color: var(--accent-cool);
+            margin-right: 10px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        .arabic .model-techniques i {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+        
+        .model-source {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            font-style: italic;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--secondary-medium);
+        }
+        
+        /* For Patients & Learners Sections */
+        .audience-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .audience-card {
+            background-color: var(--text-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 6px 16px var(--shadow);
+            height: 100%;
+        }
+        
+        .audience-card h3 {
+            color: var(--accent-cool);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .audience-card h3 i {
+            margin-right: 12px;
+        }
+        
+        .arabic .audience-card h3 i {
+            margin-right: 0;
+            margin-left: 12px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--secondary-medium);
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--accent-warm);
+            margin-right: 12px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .arabic .feature-list i {
+            margin-right: 0;
+            margin-left: 12px;
+        }
+        
+        /* Emergency Section */
+        .emergency-section {
+            background-color: var(--secondary-light);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            border-left: 6px solid var(--accent-warm);
+        }
+        
+        .arabic .emergency-section {
+            border-left: none;
+            border-right: 6px solid var(--accent-warm);
+        }
+        
+        .emergency-section h3 {
+            color: var(--text-dark);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-section p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .emergency-contacts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .emergency-contact {
+            background-color: var(--text-light);
+            padding: 1.2rem 2rem;
+            border-radius: var(--border-radius);
+            min-width: 220px;
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+        
+        .emergency-contact h4 {
+            color: var(--accent-cool);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 3rem 2rem 1.5rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-medium);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-warm);
+        }
+        
+        .arabic .footer-links a:hover {
+            padding-right: 5px;
+        }
+        
+        .footer-links i {
+            margin-right: 8px;
+        }
+        
+        .arabic .footer-links i {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--primary-medium);
+            font-size: 0.9rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .models-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 10px 15px var(--shadow);
+            }
+            
+            .arabic .nav-links {
+                right: 0;
+                left: auto;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .emergency-contacts {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .models-grid, .audience-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .emergency-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            header, .header-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .arabic header, .arabic .header-container {
+                padding-right: 1rem;
+                padding-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span class="english-text">Mental Wellness Hub</span>
+                <span class="arabic-text" style="display: none;">مركز الصحة النفسية</span>
+            </div>
+            
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="#home" class="english-text">Home</a><a href="#home" class="arabic-text" style="display: none;">الرئيسية</a></li>
+                    <li><a href="#models" class="english-text">Psychology Models</a><a href="#models" class="arabic-text" style="display: none;">نماذج علم النفس</a></li>
+                    <li><a href="#patients" class="english-text">For Patients</a><a href="#patients" class="arabic-text" style="display: none;">للمرضى</a></li>
+                    <li><a href="#learners" class="english-text">For Learners</a><a href="#learners" class="arabic-text" style="display: none;">للمتعلمين</a></li>
+                    <li><a href="#emergency" class="english-text">Emergency</a><a href="#emergency" class="arabic-text" style="display: none;">طوارئ</a></li>
+                </ul>
+                
+                <div class="language-switcher">
+                    <button class="lang-btn" id="languageToggle">
+                        <i class="fas fa-language"></i>
+                        <span class="english-text">العربية</span>
+                        <span class="arabic-text" style="display: none;">English</span>
+                    </button>
+                </div>
+                
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="english-text">Evidence-Based Mental Wellness Platform</h1>
+            <h1 class="arabic-text" style="display: none;">منصة الصحة النفسية القائمة على الأدلة</h1>
+            
+            <p class="english-text">Integrating popular psychology models with practical tools for psychiatric patients and psychology students. Based on research from APA, Beck Institute, and other authoritative sources.</p>
+            <p class="arabic-text" style="display: none;">دمج نماذج علم النفس الشائعة مع أدوات عملية لمرضى الصحة النفسية وطلاب علم النفس. بناءً على أبحاث من الجمعية الأمريكية لعلم النفس ومعهد بيك ومصادر موثوقة أخرى.</p>
+            
+            <a href="#models" class="cta-button english-text">Explore Psychology Models</a>
+            <a href="#models" class="cta-button arabic-text" style="display: none;">استكشاف نماذج علم النفس</a>
+        </div>
+    </section>
+
+    <!-- Psychology Models Sections -->
+    <div class="container" id="models">
+        <div class="section-title">
+            <h2 class="english-text">Popular Psychology Models & Approaches</h2>
+            <h2 class="arabic-text" style="display: none;">نماذج ونهج علم النفس الشائعة</h2>
+        </div>
+        
+        <div class="models-grid">
+            <!-- Cognitive Behavioral Therapy (CBT) -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-cogs"></i>
+                    <h3 class="english-text">Cognitive Behavioral Therapy (CBT)</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاج المعرفي السلوكي (CBT)</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Developed by Aaron T. Beck in the 1960s, CBT focuses on identifying and changing negative thought patterns and behaviors that contribute to emotional distress. It's one of the most researched and evidence-based therapeutic approaches.</p>
+                    <p class="model-description arabic-text" style="display: none;">طوره آرون تي بيك في الستينيات، يركز العلاج المعرفي السلوكي على تحديد وتغيير أنماط التفكير والسلوكيات السلبية التي تساهم في الضيق العاطفي. إنه أحد النهج العلاجية الأكثر بحثًا وقائمة على الأدلة.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-search"></i>
+                            <span class="english-text">Cognitive restructuring to identify and challenge distorted thinking</span>
+                            <span class="arabic-text" style="display: none;">إعادة الهيكلة المعرفية لتحديد وتحدي التفكير المشوه</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-tasks"></i>
+                            <span class="english-text">Behavioral activation to increase engagement in rewarding activities</span>
+                            <span class="arabic-text" style="display: none;">التنشيط السلوكي لزيادة المشاركة في الأنشطة المجزية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-chart-line"></i>
+                            <span class="english-text">Exposure therapy for anxiety disorders and PTSD</span>
+                            <span class="arabic-text" style="display: none;">علاج التعرض لاضطرابات القلق واضطراب ما بعد الصدمة</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: Beck Institute for Cognitive Behavior Therapy, American Psychological Association</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: معهد بيك للعلاج المعرفي السلوكي، الجمعية الأمريكية لعلم النفس</div>
+                </div>
+            </div>
+            
+            <!-- Dialectical Behavior Therapy (DBT) -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3 class="english-text">Dialectical Behavior Therapy (DBT)</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاج السلوكي الجدلي (DBT)</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Developed by Marsha Linehan in the late 1980s for borderline personality disorder, DBT combines cognitive-behavioral techniques with mindfulness practices from Zen Buddhism. It emphasizes balancing acceptance and change.</p>
+                    <p class="model-description arabic-text" style="display: none;">طورته مارشا لينهان في أواخر الثمانينيات لاضطراب الشخصية الحدية، يجمع العلاج السلوكي الجدلي بين التقنيات المعرفية السلوكية وممارسات اليقظة من البوذية الزن. يؤكد على موازنة القبول والتغيير.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-water"></i>
+                            <span class="english-text">Distress tolerance skills for crisis situations</span>
+                            <span class="arabic-text" style="display: none;">مهارات تحمل الضيق للحالات الطارئة</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-brain"></i>
+                            <span class="english-text">Mindfulness practices to increase present-moment awareness</span>
+                            <span class="arabic-text" style="display: none;">ممارسات اليقظة لزيادة الوعي باللحظة الحالية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <span class="english-text">Interpersonal effectiveness for relationship building</span>
+                            <span class="arabic-text" style="display: none;">الفعالية interpersonal لبناء العلاقات</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: Behavioral Tech (Linehan Institute), National Institute of Mental Health</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: Behavioral Tech (معهد لينهان)، المعهد الوطني للصحة النفسية</div>
+                </div>
+            </div>
+            
+            <!-- Acceptance and Commitment Therapy (ACT) -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-leaf"></i>
+                    <h3 class="english-text">Acceptance & Commitment Therapy (ACT)</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاج بالقبول والالتزام (ACT)</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Developed by Steven C. Hayes in the 1980s, ACT is part of the "third wave" of behavioral therapies. It uses mindfulness and acceptance strategies alongside commitment to behavior change to increase psychological flexibility.</p>
+                    <p class="model-description arabic-text" style="display: none;">طوره ستيفن سي هايز في الثمانينيات، العلاج بالقبول والالتزام هو جزء من "الموجة الثالثة" من العلاجات السلوكية. يستخدم استراتيجيات اليقظة والقبول جنبًا إلى جنب مع الالتزام بتغيير السلوك لزيادة المرونة النفسية.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-eye"></i>
+                            <span class="english-text">Cognitive defusion to reduce impact of negative thoughts</span>
+                            <span class="arabic-text" style="display: none;">الانصهار المعرفي للحد من تأثير الأفكار السلبية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-bullseye"></i>
+                            <span class="english-text">Values clarification to guide meaningful action</span>
+                            <span class="arabic-text" style="display: none;">توضيح القيم لتوجيه العمل الهادف</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-hand-paper"></i>
+                            <span class="english-text">Acceptance of uncomfortable feelings without avoidance</span>
+                            <span class="arabic-text" style="display: none;">تقبل المشاعر غير المريحة دون تجنب</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: Association for Contextual Behavioral Science, Journal of Consulting and Clinical Psychology</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: جمعية العلوم السلوكية السياقية، مجلة الاستشارة وعلم النفس السريري</div>
+                </div>
+            </div>
+            
+            <!-- Psychodynamic Therapy -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-history"></i>
+                    <h3 class="english-text">Psychodynamic Therapy</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاج الديناميكي النفسي</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Originating from Freud's psychoanalysis, modern psychodynamic therapy focuses on unconscious processes, childhood experiences, and the therapeutic relationship to understand current difficulties. It's evolved significantly since its early beginnings.</p>
+                    <p class="model-description arabic-text" style="display: none;">نشأ من التحليل النفسي لفرويد، يركز العلاج الديناميكي النفسي الحديث على العمليات اللاواعية، والخبرات الطفولية، والعلاقة العلاجية لفهم الصعوبات الحالية. تطور بشكل كبير منذ بداياته المبكرة.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-comment-alt"></i>
+                            <span class="english-text">Free association to explore unconscious material</span>
+                            <span class="arabic-text" style="display: none;">الترابط الحر لاستكشاف المادة اللاواعية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-project-diagram"></i>
+                            <span class="english-text">Analysis of transference in the therapeutic relationship</span>
+                            <span class="arabic-text" style="display: none;">تحليل النقل في العلاقة العلاجية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-shield-alt"></i>
+                            <span class="english-text">Exploration of defense mechanisms and resistance</span>
+                            <span class="arabic-text" style="display: none;">استكشاف آليات الدفاع والمقاومة</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: American Psychoanalytic Association, International Journal of Psychoanalysis</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: الجمعية الأمريكية للتحليل النفسي، المجلة الدولية للتحليل النفسي</div>
+                </div>
+            </div>
+            
+            <!-- Humanistic Therapy -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3 class="english-text">Humanistic Therapy</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاج الإنساني</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Developed by Carl Rogers and Abraham Maslow in the mid-20th century, humanistic therapy emphasizes personal growth, self-actualization, and the inherent goodness of people. Client-Centered Therapy is the most well-known approach.</p>
+                    <p class="model-description arabic-text" style="display: none;">طوره كارل روجرز وإبراهيم ماسلو في منتصف القرن العشرين، يؤكد العلاج الإنساني على النمو الشخصي، وتحقيق الذات، والخير الكامن في الناس. العلاج المتمركز حول العميل هو النهج الأكثر شهرة.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-ear-listen"></i>
+                            <span class="english-text">Unconditional positive regard from the therapist</span>
+                            <span class="arabic-text" style="display: none;">التقدير الإيجابي غير المشروط من المعالج</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-check"></i>
+                            <span class="english-text">Empathic understanding and reflection</span>
+                            <span class="arabic-text" style="display: none;">الفهم التعاطفي والانعكاس</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-seedling"></i>
+                            <span class="english-text">Focus on present experience and self-actualization</span>
+                            <span class="arabic-text" style="display: none;">التركيز على التجربة الحالية وتحقيق الذات</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: Journal of Humanistic Psychology, American Psychological Association Division 32</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: مجلة علم النفس الإنساني، قسم الجمعية الأمريكية لعلم النفس 32</div>
+                </div>
+            </div>
+            
+            <!-- Mindfulness-Based Therapies -->
+            <div class="model-card">
+                <div class="model-header">
+                    <i class="fas fa-spa"></i>
+                    <h3 class="english-text">Mindfulness-Based Therapies</h3>
+                    <h3 class="arabic-text" style="display: none;">العلاجات القائمة على اليقظة</h3>
+                </div>
+                <div class="model-content">
+                    <p class="model-description english-text">Including Mindfulness-Based Stress Reduction (MBSR) and Mindfulness-Based Cognitive Therapy (MBCT), these approaches integrate Buddhist mindfulness practices with contemporary psychology to prevent relapse in depression and reduce stress.</p>
+                    <p class="model-description arabic-text" style="display: none;">بما في ذلك الحد من التوتر القائم على اليقظة (MBSR) والعلاج المعرفي القائم على اليقظة (MBCT)، تدمج هذه النهج ممارسات اليقظة البوذية مع علم النفس المعاصر لمنع الانتكاس في الاكتئاب وتقليل التوتر.</p>
+                    
+                    <ul class="model-techniques">
+                        <li>
+                            <i class="fas fa-wind"></i>
+                            <span class="english-text">Body scan meditation for somatic awareness</span>
+                            <span class="arabic-text" style="display: none;">تأمل مسح الجسم للوعي الجسدي</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-cloud"></i>
+                            <span class="english-text">Sitting meditation with focus on breath</span>
+                            <span class="arabic-text" style="display: none;">التأمل الجالس مع التركيز على التنفس</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-hiking"></i>
+                            <span class="english-text">Mindful movement practices like yoga or walking meditation</span>
+                            <span class="arabic-text" style="display: none;">ممارسات الحركة الواعية مثل اليوجا أو التأمل أثناء المشي</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="model-source english-text">Source: Center for Mindfulness (UMass), Oxford Mindfulness Centre</div>
+                    <div class="model-source arabic-text" style="display: none;">المصدر: مركز اليقظة (UMass)، مركز أوكسفورد لليقظة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- For Patients Section -->
+    <div class="container" id="patients">
+        <div class="section-title">
+            <h2 class="english-text">Resources for Psychiatric Patients</h2>
+            <h2 class="arabic-text" style="display: none;">موارد لمرضى الصحة النفسية</h2>
+        </div>
+        
+        <div class="audience-sections">
+            <div class="audience-card">
+                <h3><i class="fas fa-user-heart"></i> <span class="english-text">Self-Management Tools</span><span class="arabic-text" style="display: none;">أدوات الإدارة الذاتية</span></h3>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-heartbeat"></i>
+                        <span class="english-text">Mood tracking with visual charts to identify patterns</span>
+                        <span class="arabic-text" style="display: none;">تتبع المزاج مع مخططات بصرية لتحديد الأنماط</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-prescription-bottle"></i>
+                        <span class="english-text">Medication management with reminders and side effect logging</span>
+                        <span class="arabic-text" style="display: none;">إدارة الأدوية مع تذكيرات وتسجيل الآثار الجانبية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="english-text">Therapy session preparation and note-taking tools</span>
+                        <span class="arabic-text" style="display: none;">أدوات إعداد جلسات العلاج وتدوين الملاحظات</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-bed"></i>
+                        <span class="english-text">Sleep hygiene tracker and relaxation exercises</span>
+                        <span class="arabic-text" style="display: none;">متتبع نظافة النوم وتمارين الاسترخاء</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="audience-card">
+                <h3><i class="fas fa-hands-helping"></i> <span class="english-text">Therapeutic Exercises</span><span class="arabic-text" style="display: none;">تمارين علاجية</span></h3>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span class="english-text">CBT thought records for cognitive restructuring</span>
+                        <span class="arabic-text" style="display: none;">سجلات أفكار العلاج المعرفي السلوكي لإعادة الهيكلة المعرفية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-water"></i>
+                        <span class="english-text">DBT distress tolerance skills for crisis moments</span>
+                        <span class="arabic-text" style="display: none;">مهارات تحمل الضيق من العلاج السلوكي الجدلي للحظات الأزمات</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-wind"></i>
+                        <span class="english-text">Guided mindfulness and meditation sessions</span>
+                        <span class="arabic-text" style="display: none;">جلسات اليقظة والتأمل الموجهة</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-palette"></i>
+                        <span class="english-text">Art and journal therapy prompts for expression</span>
+                        <span class="arabic-text" style="display: none;">مطالبات العلاج بالفن والمجلة للتعبير</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- For Learners Section -->
+    <div class="container" id="learners">
+        <div class="section-title">
+            <h2 class="english-text">Resources for Psychology Learners</h2>
+            <h2 class="arabic-text" style="display: none;">موارد لمتعلمي علم النفس</h2>
+        </div>
+        
+        <div class="audience-sections">
+            <div class="audience-card">
+                <h3><i class="fas fa-graduation-cap"></i> <span class="english-text">Educational Materials</span><span class="arabic-text" style="display: none;">مواد تعليمية</span></h3>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-book-medical"></i>
+                        <span class="english-text">DSM-5-TR criteria for major mental disorders</span>
+                        <span class="arabic-text" style="display: none;">معايير DSM-5-TR للاضطرابات النفسية الرئيسية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="english-text">Evidence-based treatment protocols for common conditions</span>
+                        <span class="arabic-text" style="display: none;">بروتوكولات العلاج القائمة على الأدلة للحالات الشائعة</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="english-text">Research methodology guides and statistical resources</span>
+                        <span class="arabic-text" style="display: none;">أدلة منهجية البحث والموارد الإحصائية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-history"></i>
+                        <span class="english-text">Historical timeline of psychology and key figures</span>
+                        <span class="arabic-text" style="display: none;">الجدول الزمني التاريخي لعلم النفس والشخصيات الرئيسية</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="audience-card">
+                <h3><i class="fas fa-flask"></i> <span class="english-text">Learning Tools</span><span class="arabic-text" style="display: none;">أدوات التعلم</span></h3>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-brain"></i>
+                        <span class="english-text">Interactive case studies with diagnostic exercises</span>
+                        <span class="arabic-text" style="display: none;">دراسات الحالة التفاعلية مع تمارين التشخيص</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-question-circle"></i>
+                        <span class="english-text">Psychology terminology glossary with examples</span>
+                        <span class="arabic-text" style="display: none;">قاموس مصطلحات علم النفس مع أمثلة</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-video"></i>
+                        <span class="english-text">Video demonstrations of therapeutic techniques</span>
+                        <span class="arabic-text" style="display: none;">عروض فيديو توضيحية للتقنيات العلاجية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-user-md"></i>
+                        <span class="english-text">Ethics guidelines and professional practice resources</span>
+                        <span class="arabic-text" style="display: none;">إرشادات الأخلاقيات وموارد الممارسة المهنية</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Section -->
+    <div class="container" id="emergency">
+        <div class="emergency-section">
+            <h3><i class="fas fa-exclamation-triangle"></i> <span class="english-text">Immediate Help & Crisis Resources</span><span class="arabic-text" style="display: none;">المساعدة الفورية وموارد الأزمات</span></h3>
+            <p class="english-text">If you're experiencing a mental health crisis or having thoughts of harming yourself or others, please reach out immediately to one of these resources. You are not alone.</p>
+            <p class="arabic-text" style="display: none;">إذا كنت تمر بأزمة صحية نفسية أو لديك أفكار بإيذاء نفسك أو الآخرين، يرجى التواصل فورًا مع أحد هذه الموارد. أنت لست وحدك.</p>
+            
+            <div class="emergency-contacts">
+                <div class="emergency-contact">
+                    <h4 class="english-text">National Suicide Prevention Lifeline</h4>
+                    <h4 class="arabic-text" style="display: none;">خط الوقاية الوطني من الانتحار</h4>
+                    <p><strong class="english-text">Call or Text:</strong><strong class="arabic-text" style="display: none;">اتصل أو راسل:</strong> 988</p>
+                    <p class="english-text">Available 24/7</p>
+                    <p class="arabic-text" style="display: none;">متاح على مدار 24/7</p>
+                </div>
+                <div class="emergency-contact">
+                    <h4 class="english-text">Crisis Text Line</h4>
+                    <h4 class="arabic-text" style="display: none;">خط نص الأزمة</h4>
+                    <p><strong class="english-text">Text:</strong><strong class="arabic-text" style="display: none;">راسل:</strong> HOME to 741741</p>
+                    <p class="english-text">Free, 24/7 support</p>
+                    <p class="arabic-text" style="display: none;">دعم مجاني على مدار 24/7</p>
+                </div>
+                <div class="emergency-contact">
+                    <h4 class="english-text">Emergency Services</h4>
+                    <h4 class="arabic-text" style="display: none;">خدمات الطوارئ</h4>
+                    <p><strong class="english-text">Call:</strong><strong class="arabic-text" style="display: none;">اتصل:</strong> 911</p>
+                    <p class="english-text">For immediate danger</p>
+                    <p class="arabic-text" style="display: none;">للخطر الفوري</p>
+                </div>
+            </div>
+            
+            <a href="#" class="cta-button english-text" style="margin-top: 2rem;">Find Local Help Resources</a>
+            <a href="#" class="cta-button arabic-text" style="margin-top: 2rem; display: none;">العثور على موارد المساعدة المحلية</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="english-text">Mental Wellness Hub</h3>
+                <h3 class="arabic-text" style="display: none;">مركز الصحة النفسية</h3>
+                <p class="english-text">An evidence-based platform integrating popular psychology models with practical tools for psychiatric patients and psychology students.</p>
+                <p class="arabic-text" style="display: none;">منصة قائمة على الأدلة تدمج نماذج علم النفس الشائعة مع أدوات عملية لمرضى الصحة النفسية وطلاب علم النفس.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="english-text">Quick Links</h3>
+                <h3 class="arabic-text" style="display: none;">روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> <span class="english-text">Home</span><span class="arabic-text" style="display: none;">الرئيسية</span></a></li>
+                    <li><a href="#models"><i class="fas fa-brain"></i> <span class="english-text">Psychology Models</span><span class="arabic-text" style="display: none;">نماذج علم النفس</span></a></li>
+                    <li><a href="#patients"><i class="fas fa-user-injured"></i> <span class="english-text">Patient Resources</span><span class="arabic-text" style="display: none;">موارد المرضى</span></a></li>
+                    <li><a href="#learners"><i class="fas fa-graduation-cap"></i> <span class="english-text">Learning Materials</span><span class="arabic-text" style="display: none;">مواد التعلم</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="english-text">Credits & Sources</h3>
+                <h3 class="arabic-text" style="display: none;">المصادر والمراجع</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-university"></i> <span class="english-text">American Psychological Association</span><span class="arabic-text" style="display: none;">الجمعية الأمريكية لعلم النفس</span></a></li>
+                    <li><a href="#"><i class="fas fa-hospital"></i> <span class="english-text">Beck Institute for CBT</span><span class="arabic-text" style="display: none;">معهد بيك للعلاج المعرفي السلوكي</span></a></li>
+                    <li><a href="#"><i class="fas fa-book-medical"></i> <span class="english-text">DSM-5-TR References</span><span class="arabic-text" style="display: none;">مراجع DSM-5-TR</span></a></li>
+                    <li><a href="#"><i class="fas fa-globe"></i> <span class="english-text">WHO Mental Health Resources</span><span class="arabic-text" style="display: none;">موارد الصحة النفسية لمنظمة الصحة العالمية</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="english-text">Connect With Us</h3>
+                <h3 class="arabic-text" style="display: none;">تواصل معنا</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-twitter"></i> <span class="english-text">Twitter</span><span class="arabic-text" style="display: none;">تويتر</span></a></li>
+                    <li><a href="#"><i class="fab fa-facebook"></i> <span class="english-text">Facebook</span><span class="arabic-text" style="display: none;">فيسبوك</span></a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> <span class="english-text">LinkedIn</span><span class="arabic-text" style="display: none;">لينكدإن</span></a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> <span class="english-text">Newsletter</span><span class="arabic-text" style="display: none;">النشرة الإخبارية</span></a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p class="english-text">&copy; 2023 Mental Wellness Hub. All rights reserved. This website is for educational and supportive purposes only and is not a substitute for professional medical advice.</p>
+            <p class="arabic-text" style="display: none;">&copy; 2023 مركز الصحة النفسية. جميع الحقوق محفوظة. هذا الموقع لأغراض تعليمية وداعمة فقط وليس بديلاً عن المشورة الطبية المهنية.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle Functionality
+        const languageToggle = document.getElementById('languageToggle');
+        let currentLanguage = 'english';
+        
+        languageToggle.addEventListener('click', function() {
+            if (currentLanguage === 'english') {
+                // Switch to Arabic
+                document.body.classList.add('arabic');
+                document.body.classList.remove('english');
+                currentLanguage = 'arabic';
+                
+                // Show Arabic text, hide English text
+                document.querySelectorAll('.english-text').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                document.querySelectorAll('.arabic-text').forEach(el => {
+                    el.style.display = 'inline';
+                });
+                
+                // Update language button text
+                languageToggle.querySelector('.english-text').style.display = 'none';
+                languageToggle.querySelector('.arabic-text').style.display = 'inline';
+            } else {
+                // Switch to English
+                document.body.classList.remove('arabic');
+                document.body.classList.add('english');
+                currentLanguage = 'english';
+                
+                // Show English text, hide Arabic text
+                document.querySelectorAll('.arabic-text').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                document.querySelectorAll('.english-text').forEach(el => {
+                    el.style.display = 'inline';
+                });
+                
+                // Update language button text
+                languageToggle.querySelector('.arabic-text').style.display = 'none';
+                languageToggle.querySelector('.english-text').style.display = 'inline';
+            }
+        });
+        
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+        
+        // Add visual feedback to section cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all section cards
+        document.querySelectorAll('.model-card, .audience-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Initialize with English as default
+        document.body.classList.add('english');
+    </script>
+</body>
+</html>
